@@ -1,0 +1,14 @@
+version: '3.9'
+services:
+  api:
+    build: .
+    environment:
+      - DB_URL=sqlite+aiosqlite:///./data/demo.db
+      - MAX_ROWS=1000
+      - QUERY_TIMEOUT=30
+      - LLM_MOCK=1
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+
